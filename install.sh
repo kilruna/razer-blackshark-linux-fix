@@ -11,7 +11,7 @@ if [[ "$EUID" -ne 0 ]]; then
     exit 1
 fi
 
-for command_name in dirname install; do
+for command_name in dirname install /usr/bin/python3; do
     command -v "$command_name" >/dev/null 2>&1 || {
         printf 'ERROR: Required command not found: %s\n' "$command_name" >&2
         exit 1
